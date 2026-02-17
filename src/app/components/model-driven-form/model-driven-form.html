@@ -1,0 +1,27 @@
+<h3 class="text-center">Reactive Form</h3>
+
+<div class="border border-3 rounded-3 p-3 offset-4 col-sm-4">
+  <form [formGroup]="registerForm">
+    <p>First Name : <input formControlName="firstName"/>
+      @if (registerForm.controls['firstName'].hasError('required')){
+        <span class="text-danger">FirstName is Required</span>
+      }
+      @if (registerForm.controls['firstName'].hasError('minlength')){
+        <span class="text-danger">FirstName should have minimum 5 chars</span>
+      }
+    </p>
+    <p>Last Name :<input formControlName="lastName"/></p>
+    <p>Email : <input formControlName="email"/></p>
+    <div formGroupName="address">
+      <p>City: <input formControlName="city"/></p>
+      <p>State: <input formControlName="state"/></p>
+      <p>ZipCode: <input formControlName="zipCode"/></p>
+    </div>
+    <input type="submit" value="Submit" class="mx-2" [disabled]="registerForm.invalid"/>
+    <input type="reset" value="Reset"/>
+  </form>
+  <hr/>
+  <pre>
+    {{registerForm.value | json}}
+  </pre>
+</div>

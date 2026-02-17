@@ -1,0 +1,27 @@
+<h3 class="text-center">Template Form</h3>
+
+<div class="border border-3 rounded-3 p-3 offset-4 col-sm-4">
+  <form #signUpForm ="ngForm" (submit)="submitMyForm(signUpForm)" >
+    <p>First Name : <input name="firstName" #firstName="ngModel" [(ngModel)]="formObj.firstName" required minlength="5" />
+      @if (firstName.hasError('required')){
+        <span class="text-danger">FirstName is Required</span>
+      }
+      @if (firstName.hasError('minlength')){
+        <span class="text-danger">FirstName should have minimum 5 chars</span>
+      }
+    </p>
+    <p>Last Name : <input name="lastName" #lastName=ngModel [(ngModel)]="formObj.lastName" required /></p>
+    <p>Email : <input name="email" [(ngModel)]="formObj.email" required/></p>
+    <div ngModelGroup="address">
+      <p>City: <input name="city" [(ngModel)]="formObj.address.city" required/></p>
+      <p>State: <input name="state" [(ngModel)]="formObj.address.state" required/></p>
+      <p>ZipCode: <input name="zipCode" [(ngModel)]="formObj.address.zipCode" required/></p>
+    </div>
+  <input type="submit" value="Submit" class="mx-2" [disabled]="signUpForm.invalid"/>
+  <input type="reset" value="Reset"/>
+  </form>
+  <hr/>
+  <pre>
+    {{signUpForm.value | json}}
+  </pre>
+</div>

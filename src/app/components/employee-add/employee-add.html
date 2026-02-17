@@ -1,0 +1,11 @@
+<div class="">
+  <input type="number" placeholder="Enter Employee Id" required #i/>
+  <input type="text" placeholder="Enter Employee Name" required #n/>
+  <input type="number" placeholder="Enter Employee Salary" #s/>
+  <select name="selectGender" id="selectGender" #g>
+    <option value="-">Gender</option>
+    <option value="male">Male</option>
+    <option value="female">Female</option>
+  </select>
+  <button class="btn btn-primary" (click)="sendAddEventToParent(+i.value,n.value,+s.value,g.value)">Insert</button>
+</div>

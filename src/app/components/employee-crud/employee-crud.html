@@ -1,0 +1,6 @@
+<div class="border border-3 rounded-3 m-3 p-2">
+  <h5>Employee Parent</h5>
+  <h3 class="text-center"><b>Employees List</b></h3>
+  <app-employee-table [employees]="employees" (deleteEvent)="deleteEmployees($event)"></app-employee-table>
+  <app-employee-add (addEvent)="addEmployees($event)"></app-employee-add>
+</div>

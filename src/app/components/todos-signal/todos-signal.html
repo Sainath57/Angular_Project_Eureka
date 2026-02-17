@@ -1,0 +1,35 @@
+<ul class="list-group col-md-6 offset-md-3 mt-4">
+
+  <h3 class="text-center">ToDo List</h3>
+
+  <div class="col-md-6 offset-md-3">
+    <input type="text" #toDoInput />
+    <button class="btn btn-primary" (click)="addTodo(toDoInput.value)">Add ToDo</button>
+  </div>
+
+  <li class="list-group-item d-flex justify-content-between">
+    <span>Completed: {{ completedToDos().length }}</span>
+    <span>Remaining: {{ remainingToDos().length }}</span>
+  </li>
+
+  @for (todo of toDoArr(); track $index) {
+      <li class="list-group-item d-flex align-items-center justify-content-between list-group-item-{{colors[$index % colors.length ]}}">
+
+        <span [class.text-decoration-line-through]="todo.completed">{{ todo.toDo }}</span>
+
+        <div class="d-flex align-items-center gap-2">
+          <fa-icon [icon]="status(todo.completed)"></fa-icon>
+
+          <div class="form-check form-switch">
+            <input [checked]="todo.completed" (change)="isCompleted(todo)" class="form-check-input" type="checkbox" value="" id="checkNativeSwitch" switch>
+          </div>
+
+          <button class="btn btn-sm btn-danger" (click)="deleteToDo(todo)">
+            <fa-icon [icon]="faTrash"></fa-icon>
+          </button>
+
+        </div>
+
+      </li>
+  }
+</ul>

@@ -1,0 +1,82 @@
+<div class="">
+  @if(isLoading){
+    <p>
+    Loading...
+    </p>
+  }
+  @else{
+  <h3 class="text-center"><b>Employees List</b></h3>
+  <table class="table">
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>First Name</th>
+      <th>Last Name</th>
+      <th>Gender</th>
+      <th>Salary</th>
+      <th>Email</th>
+      <th>Update</th>
+      <th>View</th>
+      <th>Delete</th>
+    </tr>
+    </thead>
+    <tbody>
+      @for (emp of employeeArr(); track $index){
+        <tr>
+          <td>{{emp.id}}</td>
+          <td>{{emp.firstName}}</td>
+          <td>{{emp.lastName}}</td>
+          <td>{{emp.gender}}</td>
+          <td>{{emp.sal}}</td>
+          <td>{{emp.email}}</td>
+          <td>
+<!--            <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#employeeModal" (click)="viewEmployee(emp)">View</button>-->
+          </td>
+          <td>
+
+          </td>
+          <td>
+            <button class="btn" style="color:red" (click)="deleteEmployee(emp.id)">Delete</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+  <div class="">
+    <input type="number" placeholder="Enter Employee Id" required #id/>
+    <input type="text" placeholder="Enter Employee First Name" #firstName/>
+    <input type="text" placeholder="Enter Employee Last Name" #lastName/>
+    <select name="selectGender" id="selectGender" #gender>
+      <option value="-">Gender</option>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+    <input type="number" placeholder="Enter Employee Salary" #salary/>
+    <input type="text" placeholder="Enter Employee Email" #email/>
+
+    <button class="btn btn-primary" (click)="updateEmployees(+id.value,firstName.value,lastName.value, +salary.value, gender.value, email.value)">Update</button>
+    <button class="btn btn-primary" (click)="addEmployees(+id.value,firstName.value,lastName.value, +salary.value, gender.value, email.value)">Insert</button>
+  </div>
+  }
+
+<!--  &lt;!&ndash; Model &ndash;&gt;-->
+<!--  <div class="modal fade" id="employeeModal" tabindex="-1" aria-labelledby="employeeModalLabel" aria-hidden="true">-->
+<!--    <div class="modal-dialog">-->
+<!--      <div class="modal-content">-->
+<!--        <div class="modal-header">-->
+<!--          <h1 class="modal-title fs-5" id="employeeModalLabel">Employee Details</h1>-->
+<!--          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>-->
+<!--        </div>-->
+<!--        <div class="modal-body">-->
+<!--          <p><strong>Employee Id: </strong>{{selectedEmployee?.eId}}</p>-->
+<!--          <p><strong>Employee Name: </strong>{{selectedEmployee?.name}}</p>-->
+<!--          <p><strong>Employee Salary: </strong>{{selectedEmployee?.sal}}</p>-->
+<!--          <p><strong>Employee Gender: </strong>{{selectedEmployee?.gender}}</p>-->
+<!--        </div>-->
+<!--        <div class="modal-footer">-->
+<!--          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </div>-->
+<!--  </div>-->
+</div>

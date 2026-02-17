@@ -1,0 +1,335 @@
+  <h2 class="text-center">Let's Learn Directives</h2>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <div>if-else before angular-17</div>
+    <input type="number" [(ngModel)]="num" />
+    <div *ngIf="num%2 === 0;else oddBlock">
+      {{num}} is Even
+    </div>
+    <ng-template #oddBlock>
+      {{num}} is Odd
+    </ng-template>
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <div>if-else after angular-17</div>
+    <input type="number" [(ngModel)]="num" />
+    @if(num%2 == 0){
+      <div>{{num}} is Even</div>
+    }@else {
+      <div>{{num}} is Odd</div>
+    }
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>Switch </h3>
+    @switch (num) {
+      @case (1) { <h1>Monday</h1> }
+      @case (2) { <h1>Tuesday</h1> }
+      @case (3) { <h1>Wednesday</h1> }
+      @case (4) { <h1>Thursday</h1> }
+      @case (5) { <h1>Friday</h1> }
+      @case (6) { <h1>Saturday</h1> }
+      @case (7) { <h1>Sunday</h1> }
+      @default { <h1>Not a Valid number</h1> }
+    }
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>Car List using For::</h3>
+    <ol>
+      @for (car of carArr; track $index) {
+        <li [style.color]="$even?'red':'purple'">{{car}}</li>
+      }@empty {
+        Empty list of cars
+      }
+    </ol>
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>Car Dropdown using For::</h3>
+    <select>
+      @for (car of carArr; track $index) {
+        <option>{{car}}</option>
+      }
+    </select>
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>Employee List::</h3>
+    <table class="table">
+      <thead>
+      <tr>
+        <th>Sl#</th>
+        <th>emp Id</th>
+        <th>Name</th>
+        <th>Salary</th>
+        <th>Gender</th>
+        <th>is First?</th>
+        <th>is Last?</th>
+        <th>is Even?</th>
+        <th>is Odd?</th>
+      </tr>
+      </thead>
+      <tbody>
+        @for (emp of employees; track emp.eId) {
+          <tr>
+            <td>{{$index + 1}}</td>
+            <td>{{emp.eId}}</td>
+            <td>{{emp.name}}</td>
+            <td>{{emp.sal}}</td>
+            <td>{{emp.gender}}</td>
+            <td>{{$first}}</td>
+            <td>{{$last}}</td>
+            <td>{{$even}}</td>
+            <td>{{$odd}}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>ngStyle is used to apply some style conditionally</h3>
+    <input type="number" [(ngModel)]="num" />
+    <div [style.color]="num%2==0 ? 'blue' : 'red'">Apply Color Dynamically</div>
+    <p [style.fontSize.px]='num%2==0 ? 24:16'> Add style with unit </p>
+    <p [style.background-color]=" num%2==0?'green':'blue' "> Add style conditionally </p>
+    <p [ngStyle]="num%2==0 ? {
+    color: 'red',
+    border: '5px dotted green',
+    padding: '10px'
+  } : {
+    color: 'blue',
+    border: '5px dotted purple',
+    padding: '5px'
+  }"> NgStyle for multiple values </p>
+    <p [ngStyle]="myFunction()"> NgStyle for multiple values </p>
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>ngClass is used to apply css classes conditionally</h3>
+    <input type="number" [(ngModel)]="num" />
+    <button [ngClass]="['btn', num%2==0  ? 'btn-success' : 'btn-danger']">Test Button</button>
+  </div>
+
+  <div class="border border-2 rounded-2 p-2 m-2">
+    <h3>Renderring</h3>
+    <table class="table table-bordered">
+      <tbody>
+      <tr *ngFor="let emp of empArr;trackBy: trackByItemId">
+        <td>{{emp.eId}}</td>
+        <td>{{emp.name}}</td>
+        <td>{{emp.sal}}</td>
+        <td>{{emp.gender}}</td>
+      </tr>
+      </tbody>
+    </table>
+    <button (click)="updateEmpArr()">Add  new Row</button>
+  </div><!--  1. Create an array of task objects, and display them using @for-->
+<!--  Every Element Should have a checkbox, When a checkbox is clicked, toggle completion status(true/false)-->
+<!--  for completed tasks show them as striked-out-->
+<!--  add a dropdown with 3 values 'All','Completed','Pending' , based on the value selected, show the tasks-->
+
+<!--  tasks = [-->
+<!--  { id: 1, title: 'Complete Angular assignment', completed: false },-->
+<!--  { id: 2, title: 'Review pull requests', completed: true },-->
+<!--  { id: 3, title: 'Prepare project report', completed: false },-->
+<!--  { id: 4, title: 'Attend team meeting', completed: true },-->
+<!--  { id: 5, title: 'Update documentation', completed: false },-->
+<!--  ];-->
+
+<!--  <div class="border border-3 rounded-3 p-2 m-2">-->
+<!--    <div>Directives Assignment-1</div>-->
+<!--    <select class="" [(ngModel)]="taskStatus">-->
+<!--      <option value="all">All</option>-->
+<!--      <option value="completed">Completed</option>-->
+<!--      <option value="pending">Pending</option>-->
+<!--    </select>-->
+<!--    <table class="table table-bordered">-->
+<!--      <thead>-->
+<!--      <tr>-->
+<!--        <th>CheckBox</th>-->
+<!--        <th>Id</th>-->
+<!--        <th>Title</th>-->
+<!--        <th>IsCompleted?</th>-->
+<!--      </tr>-->
+<!--      </thead>-->
+<!--    @switch (taskStatus){-->
+<!--      @case ("completed"){-->
+<!--        <tbody>-->
+<!--          @for (task of tasks; track task.id) {-->
+<!--            @if (task.completed) {-->
+<!--              <tr>-->
+<!--                <td><input type="checkbox" (change)="toggleCompletion()" >-->
+<!--                </td>-->
+<!--                <td>{{task.id}}</td>-->
+<!--                <td>{{task.title}}</td>-->
+<!--                <td>{{task.completed ? 'Completed':'Pending'}}</td>-->
+<!--              </tr>-->
+<!--            }-->
+<!--          }-->
+<!--        </tbody>-->
+<!--      }-->
+<!--      @case ("pending"){-->
+<!--        <tbody>-->
+<!--          @for (task of tasks; track task.id) {-->
+<!--            @if (!task.completed) {-->
+<!--              <tr>-->
+<!--                <td><input type="checkbox" #check [checked]="toggleCompletion()" >-->
+<!--                </td>-->
+<!--                <td>{{task.id}}</td>-->
+<!--                <td>{{task.title}}</td>-->
+<!--                <td>{{task.completed ? 'Completed':'Pending'}}</td>-->
+<!--              </tr>-->
+<!--            }-->
+<!--          }-->
+<!--        </tbody>-->
+<!--      }-->
+<!--      @default {-->
+<!--        <tbody>-->
+<!--          @for (task of tasks; track task.id) {-->
+<!--            <tr [style.text-decoration]>-->
+<!--              <td><input type="checkbox" (change)="toggleCompletion()" >-->
+<!--              </td>-->
+<!--              <td>{{task.id}}</td>-->
+<!--              <td>{{task.title}}</td>-->
+<!--              <td>{{task.completed ? 'Completed':'Pending'}}</td>-->
+<!--            </tr>-->
+<!--          }-->
+<!--        </tbody>-->
+<!--      }-->
+<!--    }-->
+<!--    </table>-->
+<!--</div>-->
+
+<!--&lt;!&ndash;  2. Create an array of products (https://fakestoreapi.com/products)&ndash;&gt;-->
+<!--&lt;!&ndash;  Display the products in card format&ndash;&gt;-->
+<!--&lt;!&ndash;  Show a dropdown for categories.&ndash;&gt;-->
+<!--&lt;!&ndash;  When a category is selected, filter products.&ndash;&gt;-->
+<!--&lt;!&ndash;  Use @empty when no products match.&ndash;&gt;-->
+
+<!--  <div class="border border-3 rounded-3 p-2 m-2">-->
+<!--    <div>Directives Assignment-2</div>-->
+<!--    <div>Select Category</div>-->
+<!--    <select class="" [(ngModel)]="selectedCategory">-->
+<!--      <option [value]="category">{{category}}</option>-->
+<!--    </select>-->
+<!--  </div>-->
+
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h3>Assignment 1</h3>
+
+  <label class="me-2">Filter:</label>
+  <select class="form-select w-25 d-inline-block" [(ngModel)]="taskFilter">
+    <option value="All">All</option>
+    <option value="Completed">Completed</option>
+    <option value="Pending">Pending</option>
+  </select>
+
+  <hr />
+
+  @for (task of getFilteredTasks(); track task.id) {
+    <div class="d-flex align-items-center gap-2 py-1">
+      <input type="checkbox" [checked]="task.completed" (change)="toggleTask(task.id)" />
+      @if(task.completed){
+        <span style="text-decoration: line-through; color: gray;">{{task.title}}</span>
+      } @else {
+        <span>{{task.title}}</span>
+      }
+    </div>
+  } @empty {
+    <p>No tasks found</p>
+  }
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h3>Assignment 2</h3>
+
+  <label class="me-2">Category:</label>
+  <select class="form-select w-25 d-inline-block" [(ngModel)]="selectedCategory">
+    @for (c of categories; track $index) {
+      <option [value]="c">{{ c }}</option>
+    }
+  </select>
+
+  <hr />
+
+  <div class="row g-2">
+    @for (p of getFilteredProducts(); track p.id) {
+      <div class="col-md-3">
+        <div class="card p-2">
+          <h6>{{ p.title }}</h6>
+          <div>Category: {{ p.category }}</div>
+          <div>Price: ${{ p.price }}</div>
+        </div>
+      </div>
+    } @empty {
+      <p>No products match</p>
+    }
+  </div>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h3>Assignment 3</h3>
+
+  @for (item of cartItems; track item.id) {
+    <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+      <div style="width: 220px;"><b>{{item.name}}</b></div>
+      <div>₹{{item.price}}</div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-sm btn-secondary" (click)="decreaseQty(item.id)">-</button>
+        <span><b>{{item.qty}}</b></span>
+        <button class="btn btn-sm btn-secondary" (click)="increaseQty(item.id)">+</button>
+      </div>
+
+      <div>Subtotal: ₹{{item.price * item.qty}}</div>
+    </div>
+  } @empty {
+    <p>Cart is empty</p>
+  }
+
+  <hr />
+  <h5>Total: ₹{{getCartTotal()}}</h5>
+</div>
+
+<div class="border border-2 rounded-2 p-2 m-2">
+  <h3>Assignment 4</h3>
+
+  <table class="table table-bordered">
+    <thead>
+    <tr>
+      <th>Id</th>
+      <th>Name</th>
+      <th>Role</th>
+      <th>Status</th>
+      <th>Salary</th>
+      <th>Badge</th>
+    </tr>
+    </thead>
+
+    <tbody>
+      @for (e of employees2; track e.id) {
+        <tr [ngStyle]="{ 'background-color': getRoleBg(e.role) }"
+            [ngClass]="{ 'opacity-50': e.status === 'Inactive' }">
+          <td>{{ e.id }}</td>
+          <td [ngClass]="{ 'fw-bold text-primary': e.role === 'Manager' }">{{ e.name }}</td>
+          <td>{{ e.role }}</td>
+          <td [ngClass]="{ 'text-danger': e.status === 'Inactive' }">{{ e.status }}</td>
+          <td [ngStyle]="{ color: e.salary > 50000 ? 'green' : 'red' }">₹{{ e.salary }}</td>
+          <td>
+          <span class="px-2 py-1 rounded" [ngStyle]="getSalaryBadgeStyle(e.salary)">
+            ₹{{ e.salary }}
+          </span>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="6">No employees found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

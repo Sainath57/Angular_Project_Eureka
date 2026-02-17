@@ -1,0 +1,26 @@
+<table class="table">
+  <thead>
+  <tr>
+    <th>Sl#</th>
+    <th>EId</th>
+    <th>Name</th>
+    <th>Salary</th>
+    <th>Gender</th>
+    <th>Delete</th>
+  </tr>
+  </thead>
+  <tbody>
+    @for (employee of employees; track $index){
+      <tr>
+        <td>{{$index+1}}</td>
+        <td>{{employee.eId}}</td>
+        <td>{{employee.name}}</td>
+        <td>{{employee.sal}}</td>
+        <td>{{employee.gender}}</td>
+        <td>
+          <button class="btn" style="color:red" (click)="sendDeleteEventToParent(employee.eId)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

@@ -1,0 +1,16 @@
+<h3 class="text-center">Product Details</h3>
+
+<div class="col-sm-3">
+  <p><button (click)="goback()">Go back</button></p>
+  <div class="card">
+<!--    <img src="{{product.image}}" class="card-img-top" alt="..." height="200" width="200">-->
+    <div style='background-color: lightcyan' class="card-body text-center" appZoomin>
+<!--      <h5 class="card-title"> {{product().category}}</h5>-->
+      <p class="card-text"> {{product.id}}</p>
+      <p class="card-text text-truncate"> {{product.name}}</p>
+<!--      <p class="card-text text-truncate"> {{product.description}}</p>-->
+      <p class="card-text"> {{product.price}}</p>
+<!--      <p class="card-text">{{product().rating.rate}}</p>-->
+    </div>
+  </div>
+</div>
